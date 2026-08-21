@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix UI Presentation: Machine Learning</title>
+    <style>
+        /* Matrix Theme Styling */
+        @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+        * { box-sizing: border-box; }
+        
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000000;
+            color: #00ff41;
+            font-family: 'VT323', monospace;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        /* The Digital Rain Background */
+        #matrix-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 0.35; /* Keep it subtle behind the presentation */
+        }
+
+        /* Presentation Container */
+        .system-frame {
+            position: relative;
+            z-index: 2;
+            width: 85%;
+            max-width: 1000px;
+            height: 75vh;
+            margin: 5vh auto 2vh auto;
+            background: rgba(0, 15, 0, 0.85);
+            border: 2px solid #00ff41;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.5), inset 0 0 15px rgba(0, 255, 65, 0.2);
+            border-radius: 5px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Scanline effect overlay */
+        .system-frame::after {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 3;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+
+        .slide-content {
+            flex-grow: 1;
+            padding: 40px 60px;
+            overflow-y: auto;
+            position: relative;
+            z-index: 4;
+        }
+
+        /* Slide mechanics */
+        .slide {
+            display: none;
+            animation: textFlicker 0.2s linear;
+        }
+        .slide.active { display: block; }
+
+        /* Typography */
+        h1 {
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px #00ff41;
+            margin-top: 0;
+            border-bottom: 1px solid #008f11;
+            padding-bottom: 10px;
+        }
+        h2 { font-size: 2.5rem; color: #00ff41; margin-bottom: 15px; }
+        p, li { font-size: 1.8rem; line-height: 1.5; text-shadow: 0 0 3px rgba(0,255,65,0.4); }
+        ul { padding-left: 30px; margin-top: 10px; }
+        li { margin-bottom: 15px; }
+        
+        .highlight { background-color: #008f11; color: #000; padding: 0 5px; font-weight: bold; }
+
+        /* Controls */
+        .controls {
+            position: relative;
+            z-index: 4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            gap: 30px;
+        }
+
+        button {
+            background: transparent;
+            color: #00ff41;
+            border: 2px solid #008f11;
+            padding: 10px 25px;
+            font-family: inherit;
+            font-size: 1.5rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.2s;
+            position: relative;
+            z-index: 4;
+        }
+
+        button:hover {
+            background: #00ff41;
+            color: #000;
+            box-shadow: 0 0 15px #00ff41;
+        }
+
+        #counter { font-size: 1.5rem; position: relative; z-index: 4; }
+
+        /* Animations */
+        @keyframes textFlicker {
+            0% { opacity: 0.1; text-shadow: none; }
+            50% { opacity: 1; text-shadow: 0 0 10px #00ff41; }
+            55% { opacity: 0.4; }
+            100% { opacity: 1; text-shadow: 0 0 5px #00ff41; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Rain -->
+    <canvas id="matrix-canvas"></canvas>
+
+    <!-- Presentation UI -->
+    <div class="system-frame">
+        <div class="slide-content">
+
+            <!-- SLIDE 1 -->
+            <div class="slide active">
+                <h1>Wake Up, Neo...</h1>
+                <h2 style="margin-top: 50px;">> SYSTEM INITIATED: Machine Learning Masterclass</h2>
+                <p>Welcome to the construct. In this module, we will download the fundamentals of Machine Learning directly into your neural pathways.</p>
+                <p>Status: <span class="highlight">ONLINE</span></p>
+                <p style="margin-top:40px; font-size:1.2rem; opacity:0.8;">[ Press Right Arrow or Click NEXT to proceed ]</p>
+            </div>
+
+            <!-- SLIDE 2 -->
+            <div class="slide">
+                <h1>01. What is Machine Learning?</h1>
+                <p>Machine Learning (ML) is a subset of Artificial Intelligence.</p>
+                <ul>
+                    <li>Traditional Programming: Data + Program = Output</li>
+                    <li>Machine Learning: Data + Output = <span class="highlight">Program (Rules)</span></li>
+                    <li>It provides systems the ability to automatically learn and improve from experience without being explicitly programmed.</li>
+                </ul>
+            </div>
+
+            <!-- SLIDE 3 -->
+            <div class="slide">
+                <h1>02. The AI Hierarchy</h1>
+                <h2>> AI vs ML vs DL</h2>
+                <ul>
+                    <li><strong>Artificial Intelligence:</strong> Any technique that enables computers to mimic human intelligence.</li>
+                    <li><strong>Machine Learning:</strong> Statistical methods enabling machines to improve at tasks with experience.</li>
+                    <li><strong>Deep Learning:</strong> Subset of ML composed of multi-layered artificial neural networks.</li>
+                </ul>
+            </div>
+
+            <!-- SLIDE 4 -->
+            <div class="slide">
+                <h1>03. Why Now?</h1>
+                <p>The algorithms have existed since the 1950s. Why the sudden takeover?</p>
+                <ul>
+                    <li><strong>Data:</strong> The internet generated massive datasets required for training.</li>
+                    <li><strong>Compute:</strong> GPUs originally built for gaming accelerated matrix multiplication.</li>
+                    <li><strong>Algorithms:</strong> Tweaks in backpropagation and network architectures.</li>
+                </ul>
+            </div>
+
+            <!-- SLIDE 5 -->
+            <div class="slide">
+                <h1>04. The Three Pillars of ML</h1>
+                <h2>> The Training Paradigm</h2>
+                <ul>
+                    <li>1. <span class="highlight">Supervised Learning:</span> Task-driven (predict next value/class).</li>
+                    <li>2. <span class="highlight">Unsupervised Learning:</span> Data-driven (find hidden structure).</li>
+                    <li>3. <span class="highlight">Reinforcement Learning:</span> Environment-driven (learn from mistakes/rewards).</li>
+                </ul>
+            </div>
+
+            <!-- SLIDE 6 -->
+            <div class="slide">
+                <h1>05. Supervised Learning</h1>
+                <p>Learning from labeled data.</p>
+                <p>The algorithm is given a dataset where the "right answers" (labels) are provided.</p>
+                <ul>
+                    <li><strong>Input:</strong> Images of cats and dogs.</li>
+                    <li><strong>Label:</strong> "Cat" or "Dog".</li>
+                    <li><strong>Goal:</strong> Learn the mapping function f(x) = y.</li>
+                </ul>
+            </div>
+
+            <!-- SLIDE 7 -->
+            <div class="slide">
+                <h1>06. Classification</h1>
+                <h2>> Branch of Supervised Learning</h2>
+                <p>Predicting a discrete, categorical label.</p>
+                <ul>
+                    <li>Spam or Not Spam?</li>
+                    <li>Malignant or Benign tumor?</li>
+                    <li>Is this a pedestrian, a stop sign, or a car?</li>
+                </ul>
+            </div>
+
+            <!-- SLIDE 8 -->
+            <div class="slide">
+                <h1>07. Regression</h1>
+                <h2>> Branch of Supervised Learning</h2>
+                <p>Predicting a continuous, numerical value.</p>
+                <ul>
+                    <li>What will the temperature be tomorrow?</li>
+                    <li>How much will this house sell for?</li>
+                    <li>Predicting stock market prices (if only it were that easy).</li>
+                </ul>
+            </div>
+
+            <!-- SLIDE 9 -->
+            <div class="slide">
+                <h1>08. Unsupervised Learning</h1>
+                <p>Learning from unlabeled data.</p>
+                <p>The algorithm explores the data to find hidden structures, patterns, or anomalies without a human grading its answers.</p>
+                <ul>
+                    <li>No labels provided.</li>
+                    <li>The machine brings order to chaos.</li>
+                </ul>
+            </div>
+
+            <!-- SLIDE 10 -->
+            <div class="slide">
+                <h1>09. Clustering</h1>
+                <h2>> Branch of Unsupervised Learning</h2>
+                <p>Grouping similar data points together.</p>
+                <ul>
+                    <li><strong>Customer Segmentation:</strong> Grouping buyers by purchasing habits.</li>
+                    <li><strong>Genomics:</strong> Grouping genes with similar expression patterns.</li>
+                    <li>Algorithm example: K-Means Clustering.</li>
+                </ul>
+            </div>
+
+            <!-- SLIDE 11 -->
+            <div class="slide">
+                <h1>10. Dimensionality Reduction</h1>
+                <h2>> Branch of Unsupervised Learning</h2>
+                <p>Compressing data while retaining its meaning.</p>
+                <ul>
+                    <li>Humans can visualize up to 3 dimensions. ML models often look at 10,000+ dimensions.</li>
+                    <li>Algorithms like PCA (Principal Component Analysis) squish the data down to its most important features to save compute power and remove noise.</li>
+                </ul>
+            </div>
+
+            <!-- SLIDE 12 -->
+            <div class="slide">
+                <h1>11. Reinforcement Learning</h1>
+                <p>Learning by trial and error in an environment.</p>
+                <ul>
+                    <li>An <span class="highlight">Agent</span> takes <span class="highlight">Actions</span> in an <span class="highlight">Environment</span>.</li>
+                    <li>It receives <span class="highlight">Rewards</span> or Penalties.</li>
+                    <li>Goal: Maximize cumulative reward over time.</li>
+                    <li>Example: Self-driving cars, AlphaGo beating human champions.</li>
+                </ul>
+            </div>
+
+            <!-- SLIDE 13 -->
+            <div class="slide">
+                <h1>12. Classic Algorithm: Linear Regression</h1>
+                <p>Drawing the line of best fit.</p>
+                <p><strong>Equation:</strong> y = mx + b</p>
+                <p>The algorithm iteratively updates 'm' (weight) and 'b' (bias) to minimize the distance between the line and all data points (Cost Function).</p>
+            </div>
+
+            <!-- SLIDE 14 -->
+            <div class="slide">
+                <h1>13. Classic Algorithm: Decision Trees</h1>
+                <p>A flowchart-like structure for making decisions.</p>
+                <ul>
+                    <li>Splits data based on feature questions (e.g., "Is age > 30?").</li>
+                    <li>Highly interpretable (humans can easily read them).</li>
+                    <li>Prone to <span class="highlight">overfitting</span> (memorizing the training data instead of learning general rules).</li>
+                </ul>
+            </div>
+
+            <!-- SLIDE 15 -->
+            <div class="slide">
+                <h1>14. Classic Algorithm: Random Forest</h1>
+                <h2>> Ensemble Learning</h2>
+                <p>Why use one tree when you can plant a forest?</p>
+                <ul>
+                    <li>Builds hundreds of Decision Trees on random subsets of data.</li>
+                    <li>For a prediction, all trees "vote" on the outcome.</li>
+                    <li>High accuracy, prevents overfitting, robust to missing data.</li>
+                </ul>
+            </div>
+
+            <!-- SLIDE 16 -->
+            <div class="slide">
+                <h1>15. Classic Algorithm: SVM</h1>
+                <h2>> Support Vector Machines</h2>
+                <p>Finding the optimal boundary (hyperplane) between classes.</p>
+                <ul>
+                    <li>Maximizes the "margin" between different groups.</li>
+                    <li>Uses the "Kernel Trick" to transform 2D data into 3D (or higher) to find boundaries that aren't possible in lower dimensions.</li>
+                </ul>
+            </div>
+
+            <!-- SLIDE 17 -->
+            <div class="slide">
+                <h1>16. The ML Pipeline</h1>
+                <p>How a model is actually built in the real world.</p>
+                <ol>
+                    <li><strong>Data Collection:</strong> Scraping, APIs, databases.</li>
+                    <li><strong>Data Cleaning:</strong> Handling missing values, removing outliers (80% of the work).</li>
+                    <li><strong>Feature Engineering:</strong> Creating meaningful input variables.</li>
+                    <li><strong>Model Selection & Training.</strong></li>
+                    <li><strong>Deployment & Monitoring.</strong></li>
+                </ol>
+            </div>
+
+            <!-- SLIDE 18 -->
+            <div class="slide">
+                <h1>17. The Holy Trinity of Data Split</h1>
+                <p>Never test a model on the data it trained on.</p>
+                <ul>
+                    <li><strong>Training Set (~70%):</strong> Used to teach the model.</li>
+                    <li><strong>Validation Set (~15%):</strong> Used to tune hyperparameters during training.</li>
+                    <li><strong>Test Set (~15%):</strong> Locked in a vault. Used ONLY ONCE at the end to evaluate true performance.</li>
+                </ul>
+            </div>
+
+            <!-- SLIDE 19 -->
+            <div class="slide">
+                <h1>18. Overfitting vs Underfitting</h1>
+                <h2>> The Bias-Variance Tradeoff</h2>
+                <ul>
+                    <li><strong>Underfitting (High Bias):</strong> Model is too simple. It failed to learn the patterns. (Predicting every email is not spam).</li>
+                    <li><strong>Overfitting (High Variance):</strong> Model is too complex. It memorized the training data and fails on new data.</li>
+                    <li><strong>Goal:</strong> The "Goldilocks" zone of generalization.</li>
+                </ul>
+            </div>
+
+            <!-- SLIDE 20 -->
+            <div class="slide">
+                <h1>19. Welcome to Deep Learning</h1>
+                <p>Inspired by the biological brain.</p>
+                <p>Deep Learning scales up ML using Artificial Neural Networks with multiple hidden layers ("Deep" networks).</p>
+                <p>Unlike traditional ML, DL automatically extracts features from raw data (e.g., raw pixels to faces).</p>
+            </div>
+
+            <!-- SLIDE 21 -->
+            <div class="slide">
+                <h1>20. The Perceptron</h1>
+                <h2>> The Artificial Neuron</h2>
+                <ul>
+                    <li>Takes inputs (x1, x2).</li>
+                    <li>Multiplies them by weights (w1, w2).</li>
+                    <li>Adds a bias (b).</li>
+                    <li>Passes the sum through an <span class="highlight">Activation Function</span> to decide if the neuron should "fire" (output).</li>
+                </ul>
+            </div>
+
+            <!-- SLIDE 22 -->
+            <div class="slide">
+                <h1>21. Activation Functions</h1>
+                <p>They introduce non-linearity, allowing networks to learn complex patterns.</p>
+                <ul>
+                    <li><strong>Sigmoid:</strong> Squashes output between 0 and 1 (good for probabilities).</li>
+                    <li><strong>ReLU:</strong> Rectified Linear Unit (outputs x if x>0, else 0). The most popular default today.</li>
+                    <li><strong>Softmax:</strong> Used in output layers for multi-class probabilities.</li>
+                </ul>
+            </div>
+
+            <!-- SLIDE 23 -->
+            <div class="slide">
+                <h1>22. CNNs (Vision)</h1>
+                <h2>> Convolutional Neural Networks</h2>
+                <p>The architecture that gave machines eyesight.</p>
+                <ul>
+                    <li>Uses mathematical filters (convolutions) sliding over images to detect edges, corners, and eventually complex objects like faces.</li>
+                    <li>Core to facial recognition, medical imaging, and autonomous vehicles.</li>
+                </ul>
+            </div>
+
+            <!-- SLIDE 24 -->
+            <div class="slide">
+                <h1>23. RNNs (Sequence)</h1>
+                <h2>> Recurrent Neural Networks</h2>
+                <p>Networks with memory.</p>
+                <ul>
+                    <li>Traditional networks process inputs independently. RNNs loop information back into themselves.</li>
+                    <li>Perfect for sequential data: Text translation, stock prices, voice recognition (Siri, Alexa).</li>
+                </ul>
+            </div>
+
+            <!-- SLIDE 25 -->
+            <div class="slide">
+                <h1>24. The Transformer Architecture</h1>
+                <p>The breakthrough that created the generative AI boom (2017).</p>
+                <ul>
+                    <li>Introduced <span class="highlight">"Attention Mechanisms"</span>, allowing models to weigh the importance of all words in a sentence simultaneously, rather than reading left-to-right.</li>
+                    <li>The 'T' in ChatGPT stands for Transformer.</li>
+                </ul>
+            </div>
+
+            <!-- SLIDE 26 -->
+            <div class="slide">
+                <h1>25. Large Language Models (LLMs)</h1>
+                <p>Massive neural networks trained on internet-scale text.</p>
+                <ul>
+                    <li>They function essentially as highly advanced autocorrects, predicting the most statistically likely next token (word).</li>
+                    <li>Through scale, emergent abilities (coding, logic, poetry) unlocked.</li>
+                </ul>
+            </div>
+
+            <!-- SLIDE 27 -->
+            <div class="slide">
+                <h1>26. Real World Applications</h1>
+                <h2>> AI is already everywhere</h2>
+                <ul>
+                    <li><strong>Healthcare:</strong> Early cancer detection from MRI scans.</li>
+                    <li><strong>Finance:</strong> Algorithmic trading and fraud detection.</li>
+                    <li><strong>Retail:</strong> Recommendation engines (Netflix, Amazon).</li>
+                    <li><strong>Cybersecurity:</strong> Threat detection via anomaly recognition.</li>
+                </ul>
+            </div>
+
+            <!-- SLIDE 28 -->
+            <div class="slide">
+                <h1>27. AI Ethics & Bias</h1>
+                <p>Models are only as unbiased as their training data.</p>
+                <ul>
+                    <li>If a hiring model is trained on historical data biased against minorities, the model will automate and scale that prejudice.</li>
+                    <li>"Garbage In, Garbage Out."</li>
+                    <li>Explainability (Black Box problem) is a major hurdle.</li>
+                </ul>
+            </div>
+
+            <!-- SLIDE 29 -->
+            <div class="slide">
+                <h1>28. The Future: AGI</h1>
+                <h2>> Artificial General Intelligence</h2>
+                <ul>
+                    <li>Current AI is "Narrow" (ANI) - highly specialized at one task.</li>
+                    <li>AGI refers to a machine that can understand, learn, and apply knowledge across any domain at a human or superhuman level.</li>
+                    <li>Timeline: Hotly debated. 5 years? 50 years? Never?</li>
+                </ul>
+            </div>
+
+            <!-- SLIDE 30 -->
+            <div class="slide">
+                <h1>29. Conclusion</h1>
+                <p>Machine Learning is not magic. It is math, compute, and data at scale.</p>
+                <ul>
+                    <li>We are building systems that learn rather than systems that are programmed.</li>
+                    <li>The tools are accessible. The frameworks are open source.</li>
+                </ul>
+                <h2 style="margin-top: 30px;">> Disconnecting from the Matrix...</h2>
+                <p style="opacity: 0.5;">EOF.</p>
+            </div>
+
+        </div>
+
+        <!-- Navigation -->
+        <div class="controls">
+            <button onclick="prevSlide()">[ Prev ]</button>
+            <div id="counter">01 / 30</div>
+            <button onclick="nextSlide()">[ Next ]</button>
+        </div>
+    </div>
+
+    <!-- Interactive Script Logic -->
+    <script>
+        // --- 1. Matrix Digital Rain Canvas Logic ---
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const katakana = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレゲゼデベペオォコソトノホモヨョロゴゾドボポヴッン';
+        const latin = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        const nums = '0123456789';
+        const alphabet = katakana + latin + nums;
+
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const drops = [];
+
+        for (let x = 0; x < columns; x++) {
+            drops[x] = 1;
+        }
+
+        function drawRain() {
+            // Semi-transparent black to create trailing effect
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#0F0'; // Neon green
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+        setInterval(drawRain, 30);
+
+        // Handle window resize for canvas
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+
+        // --- 2. Presentation Slide Logic ---
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const counter = document.getElementById('counter');
+
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+            // Update counter format to match Matrix vibe (e.g., 01 / 30)
+            const displayNum = (currentSlide + 1).toString().padStart(2, '0');
+            counter.innerText = `${displayNum} / ${slides.length}`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        // Initialize first slide
+        updateSlide();
+    </script>
+</body>
+</html>
